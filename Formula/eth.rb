@@ -10,7 +10,13 @@ class Eth < Formula
   def install
     ENV["GEM_HOME"] = libexec.to_s
     system "gem", "install", cached_download, "--no-document"
-    (libexec/"bin").env_script_all_files(bin, GEM_HOME: ENV["GEM_HOME"])
+
+    # The gem installs its executable launcher to libexec/bin/eth.rb. Wrap it
+    # in bin/ with GEM_HOME set so it resolves gems from libexec regardless of
+    # the user's environment.
+    launcher = libexec/"bin/eth.rb"
+    odie "gem launcher not found: #{launcher}" unless launcher.exist?
+    launcher.write_env_script(bin/"eth.rb", GEM_HOME: ENV["GEM_HOME"])
   end
 
   test do
