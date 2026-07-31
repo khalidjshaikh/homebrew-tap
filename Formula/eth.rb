@@ -1,4 +1,4 @@
-class EthRb < Formula
+class Eth < Formula
   desc "Ethereum CLI: balances, prices, key generation, and transactions via Alchemy JSON-RPC"
   homepage "https://github.com/khalidjshaikh/eth.rb"
   url "https://rubygems.org/downloads/eth-rb-0.1.7.gem"
