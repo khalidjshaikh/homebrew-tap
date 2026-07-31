@@ -13,10 +13,11 @@ class Eth < Formula
 
     # The gem installs its executable launcher to libexec/bin/eth.rb. Wrap it
     # in bin/ with GEM_HOME set so it resolves gems from libexec regardless of
-    # the user's environment.
+    # the user's environment. write_env_script writes the wrapper at the
+    # receiver and execs the target.
     launcher = libexec/"bin/eth.rb"
     odie "gem launcher not found: #{launcher}" unless launcher.exist?
-    launcher.write_env_script(bin/"eth.rb", GEM_HOME: ENV["GEM_HOME"])
+    (bin/"eth.rb").write_env_script(launcher, GEM_HOME: ENV["GEM_HOME"])
   end
 
   test do
