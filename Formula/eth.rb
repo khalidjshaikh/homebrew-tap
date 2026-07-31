@@ -1,8 +1,8 @@
 class Eth < Formula
   desc "Ethereum CLI: balances, prices, key generation, and transactions via Alchemy JSON-RPC"
   homepage "https://github.com/khalidjshaikh/eth.rb"
-  url "https://rubygems.org/downloads/eth-rb-0.1.7.gem"
-  sha256 "49d41e7787c5aded92460ab3dacfec97fe441c0dff841d4fa16cec01dff5b407"
+  url "https://rubygems.org/downloads/eth-rb-0.1.8.gem"
+  sha256 "cae0b239f8385773292ebe7943f6147046498d894fc309792c10d32a32ade8c4"
   license "MIT"
 
   depends_on "ruby"
