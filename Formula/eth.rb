@@ -8,7 +8,12 @@ class Eth < Formula
   depends_on "ruby"
 
   def install
+    # Install the gem and its dependencies into libexec only, so the formula
+    # is self-contained and does not depend on gems already present on the
+    # system. Pinning GEM_PATH prevents gem from skipping dependencies that
+    # happen to be installed elsewhere.
     ENV["GEM_HOME"] = libexec.to_s
+    ENV["GEM_PATH"] = libexec.to_s
     system "gem", "install", cached_download, "--no-document"
 
     # The gem installs its executable launcher to libexec/bin/eth.rb. Wrap it
